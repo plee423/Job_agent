@@ -1,0 +1,23 @@
+version: "3.9"
+services:
+  matcher:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes:
+      - ../services/matcher:/app
+    command: sh -c "pip install -r requirements.txt && uvicorn matcher.main:app --host 0.0.0.0 --port 8010"
+    ports:
+      - "8010:8010"
+
+  api:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes:
+      - ..:/app
+    environment:
+      - MATCHER_URL=http://matcher:8010
+    command: sh -c "pip install -r apps/api/requirements.txt && uvicorn apps.api.app.main:app --host 0.0.0.0 --port 8001"
+    ports:
+      - "8001:8001"
+    depends_on:
+      - matcher
