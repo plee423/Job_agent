@@ -92,3 +92,13 @@ Job_agent/
 ├── CLAUDE.md           # Working manual for Claude
 └── HANDOVER.md         # This file
 ```
+
+---
+## Session Update (2026-05-16)
+
+- Added new `demo-monorepo/` directory as a standalone GitHub-ready demo codebase for Cursor enterprise demonstrations.
+- Included multi-app architecture (Next.js web, FastAPI API, Python matcher service, shared TS packages).
+- Added `docs/demo-playbook.md` with scripted prompts for:
+  1. Large codebase navigation
+  2. Multi-file refactor
+  3. Context management and model-switching discussion
